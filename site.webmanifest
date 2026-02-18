@@ -1,0 +1,17 @@
+{
+  "name": "LotaGrupo",
+  "short_name": "LotaGrupo",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#EE4D2D",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
+
