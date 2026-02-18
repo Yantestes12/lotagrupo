@@ -1,175 +1,232 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#EE4D2D" />
-    <title>LotaGrupo - Lotar Grupos de Achadinhos</title>
-    <meta
-      name="description"
-      content="Crie sua conta e escolha o subnicho do seu grupo de achadinhos com um design premium, feito para celular."
-    />
-    <meta name="color-scheme" content="light" />
 
-    <!-- Social / OG -->
-    <meta property="og:title" content="LotaGrupo" />
-    <meta property="og:description" content="Crie sua conta e escolha o subnicho do seu grupo de achadinhos com design premium." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#EE4D2D" />
+  <title>LotaGrupo - Lotar Grupos de Achadinhos</title>
+  <meta name="description"
+    content="Lote seus grupos de achadinhos com leads quentes e qualificados vindos diretamente de anúncios. Design premium, feito para celular." />
+  <meta name="color-scheme" content="light" />
 
-    <!-- Icons / PWA -->
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="./site.webmanifest" />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <main class="app" id="app">
-      <!-- Tela 1: Email -->
-      <section class="screen screen--active" id="screen-email" aria-labelledby="title-email">
-        <div class="card">
-          <header class="hero">
-            <div class="logo" aria-hidden="true">
+  <!-- Social / OG -->
+  <meta property="og:title" content="LotaGrupo" />
+  <meta property="og:description" content="Lote seus grupos de achadinhos com leads quentes e qualificados." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Icons / PWA -->
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Decorative background -->
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+  <div class="orb orb--3" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <main class="app" id="app">
+    <!-- Step indicator -->
+    <nav class="steps" id="steps" aria-label="Progresso">
+      <div class="step-dot step-dot--active" data-step="1"></div>
+      <div class="step-line" data-line="1"></div>
+      <div class="step-dot" data-step="2"></div>
+      <div class="step-line" data-line="2"></div>
+      <div class="step-dot" data-step="3"></div>
+    </nav>
+
+    <!-- Tela 1: Email -->
+    <section class="screen screen--active" id="screen-email" aria-labelledby="title-email">
+      <div class="card">
+        <header class="hero">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+              <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+              <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <p class="kicker">Bem-vindo ao</p>
+          <h1 class="brand" id="title-email">LotaGrupo</h1>
+          <p class="subtitle">Seu grupo de achadinhos vai ficar impossível de ignorar.</p>
+        </header>
+
+        <form class="form" id="email-form" novalidate>
+          <label class="label" for="email">Email</label>
+          <div class="field">
+            <span class="field__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round"></path>
               </svg>
-            </div>
-            <p class="kicker">Bem-vindo ao</p>
-            <h1 class="brand" id="title-email">LotaGrupo</h1>
-            <p class="subtitle">Seu grupo de achadinhos vai ficar impossível de ignorar.</p>
-          </header>
+            </span>
+            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email"
+              placeholder="seu@email.com" required />
+          </div>
 
-          <form class="form" id="email-form" novalidate>
-            <label class="label" for="email">Email</label>
-            <div class="field">
-              <span class="field__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                  <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
-              </span>
-              <input
-                class="input"
-                id="email"
-                name="email"
-                type="email"
-                inputmode="email"
-                autocomplete="email"
-                placeholder="seu@email.com"
-                required
-              />
-            </div>
+          <div class="hint" id="email-hint">
+            Ao continuar, vamos personalizar a experiência pro seu grupo.
+          </div>
+          <div class="error" id="email-error" role="alert" aria-live="polite"></div>
 
-            <div class="hint" id="email-hint">
-              Ao continuar, vamos personalizar a experiência pro seu grupo.
-            </div>
-            <div class="error" id="email-error" role="alert" aria-live="polite"></div>
-
-            <button class="btn btn--primary" id="email-submit" type="submit">
-              <span class="btn__spinner" aria-hidden="true"></span>
-              <span class="btn__text">Continuar</span>
-              <span class="btn__arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none">
-                  <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
-              </span>
-            </button>
-
-            <p class="fineprint"></p>
-          </form>
-        </div>
-      </section>
-
-      <!-- Tela 2: Subnicho -->
-      <section class="screen" id="screen-subnicho" aria-labelledby="title-subnicho">
-        <div class="card card--top">
-          <header class="topbar">
-            <button class="iconbtn" type="button" id="back-btn" aria-label="Voltar">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </button>
-            <div class="topbar__text">
-              <h2 class="title" id="title-subnicho">Qual o subnicho do seu grupo?</h2>
-              <p class="subtitle subtitle--small">Escolha a categoria que combina com seus achadinhos.</p>
-            </div>
-          </header>
-
-          <div class="grid" id="subnicho-grid" role="list"></div>
-
-          <button class="btn btn--primary btn--disabled" id="subnicho-continue" type="button" disabled>
+          <button class="btn btn--primary" id="email-submit" type="submit">
             <span class="btn__spinner" aria-hidden="true"></span>
             <span class="btn__text">Continuar</span>
             <span class="btn__arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none">
-                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round"></path>
               </svg>
             </span>
           </button>
 
-          <div class="toast" id="toast" role="status" aria-live="polite"></div>
-        </div>
-      </section>
+          <p class="fineprint"></p>
+        </form>
+      </div>
+    </section>
 
-      <!-- Tela 3: Propósito + CTA -->
-      <section class="screen" id="screen-proposito" aria-labelledby="title-proposito">
-        <div class="card card--top">
-          <div class="priceBanner" role="note">
-            O VALOR DE TESTE E CONFIGURAÇÃO PARA COMEÇAR A UTILIZAR É <strong>R$ 10</strong>
-          </div>
-          <header class="topbar">
-            <button class="iconbtn" type="button" id="back-proposito-btn" aria-label="Voltar">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </button>
-            <div class="topbar__text">
-              <h2 class="title" id="title-proposito">Sobre o LotaGrupo</h2>
-              <p class="subtitle subtitle--small">Você está a poucos segundos de entrar nesse ecossistema.</p>
-            </div>
-          </header>
-
-          <div class="prose" id="proposito-text" tabindex="0">
-            <p>
-              O LotaGrupo tem como propósito reunir pessoas interessadas em economizar e encontrar boas oportunidades de compra dentro de grupos colaborativos de “achadinhos”. Os leads são captados por meio de campanhas de tráfego pago na Meta Ads, atraindo usuários que já demonstraram interesse em promoções, descontos e produtos com excelente custo-benefício.
-            </p>
-            <p>
-              Após o cadastro, cada pessoa é direcionada de forma individual para um grupo específico, garantindo exclusividade do lead. Isso significa que o usuário não será adicionado a múltiplos grupos nem terá seus dados reutilizados em outras listas. Cada entrada é única, preservando a qualidade da comunidade, evitando excesso de mensagens e mantendo a relevância das ofertas compartilhadas.
-            </p>
-            <p>
-              Dentro do grupo, os membros recebem promoções e também participam ativamente, compartilhando ofertas, cupons e oportunidades que encontram no dia a dia. Esse formato transforma o ambiente em uma comunidade dinâmica de economia coletiva, onde as melhores oportunidades circulam de forma rápida e orgânica.
-            </p>
-            <p>
-              Ao garantir leads exclusivos por grupo e uma comunicação organizada, o LotaGrupo aumenta o engajamento, melhora a experiência dos participantes e mantém um público altamente qualificado e interessado em comprar. Dessa forma, cria-se um ecossistema colaborativo onde os membros economizam e as ofertas certas chegam às pessoas certas.
-            </p>
-            <p class="priceNote">
-              <strong>Valor de teste e configuração para começar: R$ 10.</strong>
-            </p>
-          </div>
-
-          <div class="ctaRow">
-            <div class="ctaMeta">
-              <div class="chip" id="cta-chip" aria-live="polite">Liberando em <strong><span id="cta-seconds">20</span>s</strong></div>
-              <div class="mini" id="cta-mini">Pra manter a qualidade, liberamos o botão após uma leitura rápida.</div>
-            </div>
-          </div>
-
-          <button class="btn btn--primary btn--disabled" id="whatsapp-cta" type="button" disabled>
-            <span class="btn__spinner" aria-hidden="true"></span>
-            <span class="btn__text">Quero o LotaGrupo — R$ 10</span>
-            <span class="btn__arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
-            </span>
+    <!-- Tela 2: Subnicho -->
+    <section class="screen" id="screen-subnicho" aria-labelledby="title-subnicho">
+      <div class="card card--top">
+        <header class="topbar">
+          <button class="iconbtn" type="button" id="back-btn" aria-label="Voltar">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
           </button>
+          <div class="topbar__text">
+            <h2 class="title" id="title-subnicho">Qual o subnicho do seu grupo?</h2>
+            <p class="subtitle subtitle--small">Escolha a categoria que combina com seus achadinhos.</p>
+          </div>
+        </header>
 
-          <div class="toast" id="toast-proposito" role="status" aria-live="polite"></div>
+        <div class="grid" id="subnicho-grid" role="list"></div>
+
+        <button class="btn btn--primary btn--disabled" id="subnicho-continue" type="button" disabled>
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__text">Continuar</span>
+          <span class="btn__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </span>
+        </button>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Tela 3: Propósito + CTA -->
+    <section class="screen" id="screen-proposito" aria-labelledby="title-proposito">
+      <div class="card card--top">
+        <div class="priceBanner" role="note">
+          O VALOR DE TESTE E CONFIGURAÇÃO PARA COMEÇAR A UTILIZAR É <strong>R$ 29,19</strong>
         </div>
-      </section>
-    </main>
+        <header class="topbar">
+          <button class="iconbtn" type="button" id="back-proposito-btn" aria-label="Voltar">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </button>
+          <div class="topbar__text">
+            <h2 class="title" id="title-proposito">Sobre o LotaGrupo</h2>
+            <p class="subtitle subtitle--small">Você está a poucos segundos de entrar nesse ecossistema.</p>
+          </div>
+        </header>
 
-    <script src="./app.js"></script>
-  </body>
+        <div class="prose" id="proposito-text" tabindex="0">
+          <p>
+            Você ainda está gastando rios de dinheiro tentando convencer estranhos a entrar no seu grupo de achadinhos?
+          </p>
+          <p>
+            Pare agora.
+          </p>
+          <p>
+            Existe uma forma muito mais inteligente de crescer.
+          </p>
+          <p>
+            Imagine ter acesso a uma ferramenta capaz de lotar seus grupos com leads quentes e qualificados — não
+            curiosos, mas compradores reais.
+          </p>
+          <p>
+            Estamos falando de pessoas vindas diretamente de anúncios no Instagram e no Facebook.
+          </p>
+          <p>
+            Usuários que já demonstraram interesse em promoções, descontos e oportunidades de compra.
+          </p>
+          <p>
+            Isso significa que não é tráfego frio, não exige aquecimento demorado e não são pessoas aleatórias.
+          </p>
+          <p>
+            São pessoas que entram porque querem receber ofertas. E comprar.
+          </p>
+          <p>
+            Todos os dias.
+          </p>
+          <p>
+            Você passa a receber leads totalmente aquecidos, prontos para consumir as ofertas do seu grupo e gerar
+            vendas recorrentes.
+          </p>
+          <p>
+            Sem esforço.<br>
+            Sem convencimento.<br>
+            Sem desperdiçar dinheiro com público desinteressado.
+          </p>
+          <p>
+            Apenas o lead certo chegando pronto para comprar de você.
+          </p>
+          <p>
+            Essa é a ferramenta que está mudando o jogo para administradores e afiliados que decidiram parar de depender
+            da sorte e começar a trabalhar com uma audiência compradora.
+          </p>
+          <p>
+            Acesse abaixo e comece a lotar seus grupos com pessoas prontas para comprar.
+          </p>
+        </div>
+
+        <div class="ctaRow">
+          <div class="ctaMeta">
+            <div class="chip" id="cta-chip" aria-live="polite">Liberando em <strong><span
+                  id="cta-seconds">20</span>s</strong></div>
+            <div class="mini" id="cta-mini">Pra manter a qualidade, liberamos o botão após uma leitura rápida.</div>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--disabled" id="whatsapp-cta" type="button" disabled>
+          <span class="glow" aria-hidden="true"></span>
+          <span class="btn__spinner" aria-hidden="true"></span>
+          <span class="btn__text">Quero o LotaGrupo — R$ 29,19</span>
+          <span class="btn__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </span>
+        </button>
+
+        <div class="toast" id="toast-proposito" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="footer__brand">LotaGrupo</span> © 2026
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+
 </html>

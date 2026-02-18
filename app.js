@@ -1,7 +1,5 @@
 (() => {
   const WHATSAPP_PHONE = "5493415476384"; // +54 9 341 547-6384
-  const LS_EMAIL = "lotagrupo_email";
-  const LS_SUBNICHO = "lotagrupo_subnicho";
 
   const $ = (id) => document.getElementById(id);
   const screenEmail = $("screen-email");
@@ -21,7 +19,6 @@
   const backPropositoBtn = $("back-proposito-btn");
   const whatsappCta = $("whatsapp-cta");
   const toastProposito = $("toast-proposito");
-  const ctaSeconds = $("cta-seconds");
   const ctaChip = $("cta-chip");
 
   const SUBNICHOS = [
@@ -42,29 +39,40 @@
   let ctaTimer = null;
   let ctaRemaining = 20;
 
-  function setScreen(which) {
-    if (which === "email") {
-      screenSubnicho.classList.remove("screen--active");
-      screenProposito?.classList.remove("screen--active");
-      screenEmail.classList.add("screen--active");
-      setTimeout(() => emailInput?.focus(), 50);
-      return;
-    }
+  /* ── Step Indicator ──────────────────────────────── */
+  const SCREEN_STEPS = { email: 1, subnicho: 2, proposito: 3 };
 
-    if (which === "subnicho") {
-      screenEmail.classList.remove("screen--active");
-      screenProposito?.classList.remove("screen--active");
-      screenSubnicho.classList.add("screen--active");
-      return;
-    }
-
-    if (which === "proposito") {
-      screenEmail.classList.remove("screen--active");
-      screenSubnicho.classList.remove("screen--active");
-      screenProposito?.classList.add("screen--active");
-    }
+  function updateSteps(which) {
+    const stepNum = SCREEN_STEPS[which] || 1;
+    document.querySelectorAll(".step-dot").forEach((dot) => {
+      const s = Number(dot.dataset.step);
+      dot.classList.toggle("step-dot--active", s === stepNum);
+      dot.classList.toggle("step-dot--done", s < stepNum);
+    });
+    document.querySelectorAll(".step-line").forEach((line) => {
+      const l = Number(line.dataset.line);
+      line.classList.toggle("step-line--done", l < stepNum);
+    });
   }
 
+  /* ── Screen Management ───────────────────────────── */
+  function setScreen(which) {
+    const screens = [screenEmail, screenSubnicho, screenProposito];
+    screens.forEach((s) => s?.classList.remove("screen--active"));
+
+    if (which === "email") {
+      screenEmail.classList.add("screen--active");
+      setTimeout(() => emailInput?.focus(), 80);
+    } else if (which === "subnicho") {
+      screenSubnicho.classList.add("screen--active");
+    } else if (which === "proposito") {
+      screenProposito?.classList.add("screen--active");
+    }
+
+    updateSteps(which);
+  }
+
+  /* ── Utilities ───────────────────────────────────── */
   function setLoading(btn, loading) {
     if (!btn) return;
     btn.classList.toggle("btn--loading", loading);
@@ -83,17 +91,23 @@
     return { ok: true, value };
   }
 
+  /* ── Subnicho Rendering ──────────────────────────── */
   function renderSubnichos() {
     grid.innerHTML = "";
     const frag = document.createDocumentFragment();
 
-    SUBNICHOS.forEach((s) => {
+    SUBNICHOS.forEach((s, index) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "pill";
       btn.style.setProperty("--pill-color", s.color);
       btn.setAttribute("role", "listitem");
       btn.dataset.id = s.id;
+
+      // staggered entrance animation
+      btn.dataset.anim = "";
+      btn.style.animationDelay = `${index * 60 + 50}ms`;
+
       btn.innerHTML = `
         <div class="pill__emoji" aria-hidden="true">${s.emoji}</div>
         <div class="pill__label">${s.label}</div>
@@ -149,6 +163,7 @@
     return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
   }
 
+  /* ── CTA Timer ───────────────────────────────────── */
   function setCtaEnabled(enabled) {
     if (!whatsappCta) return;
     whatsappCta.disabled = !enabled;
@@ -174,13 +189,15 @@
       if (ctaRemaining <= 0) {
         stopCtaTimer();
         setCtaEnabled(true);
-        if (ctaChip) ctaChip.textContent = "Pronto. Botão liberado";
+        if (ctaChip) {
+          ctaChip.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px;margin-right:4px"><path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg> Pronto. Botão liberado`;
+        }
         return;
       }
       ctaRemaining -= 1;
     };
 
-    // reset chip text (sem recriar o span)
+    // reset chip text
     if (ctaChip) {
       ctaChip.innerHTML = `Liberando em <strong><span id="cta-seconds">${ctaRemaining}</span>s</strong>`;
     }
@@ -188,6 +205,34 @@
     ctaTimer = setInterval(tick, 1000);
   }
 
+  /* ── Ripple Effect ───────────────────────────────── */
+  function addRipple(btn, e) {
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement("span");
+    const size = Math.max(rect.width, rect.height) * 2;
+    ripple.style.cssText = `
+      position:absolute; border-radius:50%; pointer-events:none;
+      width:${size}px; height:${size}px;
+      left:${(e.clientX || rect.left + rect.width / 2) - rect.left - size / 2}px;
+      top:${(e.clientY || rect.top + rect.height / 2) - rect.top - size / 2}px;
+      background:rgba(255,255,255,0.25);
+      transform:scale(0); opacity:1;
+      animation:rippleOut 500ms ease-out forwards;
+    `;
+    btn.appendChild(ripple);
+    ripple.addEventListener("animationend", () => ripple.remove());
+  }
+
+  // inject ripple keyframes
+  const rippleStyle = document.createElement("style");
+  rippleStyle.textContent = `
+    @keyframes rippleOut {
+      to { transform: scale(1); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(rippleStyle);
+
+  /* ── Event Handlers ──────────────────────────────── */
   emailForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     setEmailError("");
@@ -198,16 +243,11 @@
       return;
     }
 
-    const email = v.value;
-    state.email = email;
+    state.email = v.value;
 
-    // Por enquanto, sem webhook (você pediu para não enviar agora).
-    // Apenas salva e avança no fluxo.
     setLoading(emailSubmit, true);
-    try {
-      localStorage.setItem(LS_EMAIL, state.email);
-    } catch (_) {}
-    await new Promise((r) => setTimeout(r, 220)); // micro delay pra sensação premium
+    addRipple(emailSubmit, e);
+    await new Promise((r) => setTimeout(r, 300));
     setLoading(emailSubmit, false);
 
     renderSubnichos();
@@ -222,16 +262,11 @@
     setScreen("email");
   });
 
-  continueBtn.addEventListener("click", async () => {
+  continueBtn.addEventListener("click", async (e) => {
     if (!state.subnicho) return;
     continueBtn.classList.add("btn--loading");
     continueBtn.disabled = true;
-
-    // Salva localmente e vai para a tela de propósito + CTA
-    try {
-      localStorage.setItem(LS_EMAIL, state.email);
-      localStorage.setItem(LS_SUBNICHO, state.subnicho);
-    } catch (_) {}
+    addRipple(continueBtn, e);
 
     await new Promise((r) => setTimeout(r, 500));
     continueBtn.classList.remove("btn--loading");
@@ -256,26 +291,15 @@
     setScreen("subnicho");
   });
 
-  whatsappCta?.addEventListener("click", () => {
-    // Se estiver bloqueado, só ignora (mas dá um feedback)
+  whatsappCta?.addEventListener("click", (e) => {
     if (whatsappCta.disabled) {
       showToastProposito("Aguarde liberar o botão…");
       return;
     }
+    addRipple(whatsappCta, e);
   });
 
-  // init
+  /* ── Init ────────────────────────────────────────── */
   setScreen("email");
-  // Se já tem email salvo, não pede de novo
-  try {
-    const savedEmail = localStorage.getItem(LS_EMAIL) || "";
-    if (savedEmail) {
-      state.email = savedEmail;
-      if (emailInput) emailInput.value = savedEmail;
-      renderSubnichos();
-      setScreen("subnicho");
-    }
-  } catch (_) {}
-  setTimeout(() => emailInput?.focus(), 50);
+  setTimeout(() => emailInput?.focus(), 80);
 })();
-
